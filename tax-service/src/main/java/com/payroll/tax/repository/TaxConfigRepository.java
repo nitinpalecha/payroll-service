@@ -1,0 +1,1 @@
+package com.payroll.tax.repository; import com.payroll.tax.entity.TaxConfig; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface TaxConfigRepository extends JpaRepository<TaxConfig,Long>{ List<TaxConfig> findByRegimeOrderBySlabMin(String regime); }

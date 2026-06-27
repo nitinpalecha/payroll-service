@@ -1,0 +1,2 @@
+com\payroll\gateway\filter\JwtAuthenticationFilter.class
+com\payroll\gateway\ApiGatewayApplication.class

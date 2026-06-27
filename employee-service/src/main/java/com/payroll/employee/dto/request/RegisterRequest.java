@@ -1,0 +1,1 @@
+package com.payroll.employee.dto.request; import jakarta.validation.constraints.*; public record RegisterRequest(@NotBlank String username, @NotBlank String password, @NotBlank String role, @NotNull Long empId) {}

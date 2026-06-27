@@ -1,0 +1,2 @@
+package com.payroll.attendance.repository; import com.payroll.attendance.entity.LeaveRequest; import org.springframework.data.jpa.repository.JpaRepository; import java.time.LocalDate; import java.util.*;
+public interface LeaveRepository extends JpaRepository<LeaveRequest,Long>{ List<LeaveRequest> findByEmpId(Long empId); List<LeaveRequest> findByEmpIdAndStatus(Long empId,String status); boolean existsByEmpIdAndStatusAndFromDateLessThanEqualAndToDateGreaterThanEqual(Long empId,String status,LocalDate to,LocalDate from); }

@@ -1,0 +1,1 @@
+package com.payroll.payroll.client; import com.payroll.payroll.dto.PayrollDtos.MonthlyTdsResponse; import org.springframework.cloud.openfeign.FeignClient; import org.springframework.web.bind.annotation.*; @FeignClient(name="tax-service") public interface TaxClient{ @GetMapping("/api/tax/{empId}/monthly-tds") MonthlyTdsResponse monthly(@PathVariable Long empId); }

@@ -1,0 +1,1 @@
+package com.payroll.notification.client; import com.payroll.notification.dto.NotificationDtos.EmployeeResponse; import org.springframework.cloud.openfeign.FeignClient; import org.springframework.web.bind.annotation.*; @FeignClient(name="employee-service") public interface EmployeeClient{ @GetMapping("/api/employees/{id}") EmployeeResponse get(@PathVariable Long id); }

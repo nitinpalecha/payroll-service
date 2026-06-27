@@ -1,0 +1,4 @@
+package com.payroll.attendance.entity;
+import jakarta.persistence.*; import lombok.*; import java.time.*;
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder @EqualsAndHashCode @ToString @Entity @Table(name="leaves")
+public class LeaveRequest { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @Column(name="emp_id", nullable=false) private Long empId; @Column(name="leave_type") private String leaveType; @Column(name="from_date") private LocalDate fromDate; @Column(name="to_date") private LocalDate toDate; @Column(name="total_days") private int totalDays; private String reason; @Builder.Default private String status="PENDING"; @Column(name="approved_by") private Long approvedBy; @Column(name="applied_on") private LocalDateTime appliedOn; @Column(name="updated_at") private LocalDateTime updatedAt; @PrePersist void pre(){ appliedOn=LocalDateTime.now(); updatedAt=appliedOn; } @PreUpdate void upd(){ updatedAt=LocalDateTime.now(); } }

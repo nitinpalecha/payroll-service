@@ -1,0 +1,1 @@
+package com.payroll.tax.repository; import com.payroll.tax.entity.EmployeeTax; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface EmployeeTaxRepository extends JpaRepository<EmployeeTax,Long>{ Optional<EmployeeTax> findTopByEmpIdOrderByCreatedAtDesc(Long empId); }

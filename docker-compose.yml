@@ -1,0 +1,38 @@
+version: "3.9"
+services:
+  postgres-employee: { image: postgres:16-alpine, environment: { POSTGRES_DB: employee_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }, ports: ["5432:5432"], volumes: [employee-data:/var/lib/postgresql/data] }
+  postgres-attendance: { image: postgres:16-alpine, environment: { POSTGRES_DB: attendance_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }, ports: ["5433:5432"], volumes: [attendance-data:/var/lib/postgresql/data] }
+  postgres-payroll: { image: postgres:16-alpine, environment: { POSTGRES_DB: payroll_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }, ports: ["5434:5432"], volumes: [payroll-data:/var/lib/postgresql/data] }
+  postgres-tax: { image: postgres:16-alpine, environment: { POSTGRES_DB: tax_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }, ports: ["5435:5432"], volumes: [tax-data:/var/lib/postgresql/data] }
+  eureka-server: { build: ./eureka-server, ports: ["8761:8761"] }
+  api-gateway:
+    build: ./api-gateway
+    ports: ["8080:8080"]
+    environment: { EUREKA_URL: http://eureka-server:8761/eureka/, JWT_SECRET: your-256-bit-secret-key-here-make-it-long-enough }
+    depends_on: [eureka-server]
+  employee-service:
+    build: ./employee-service
+    ports: ["8081:8081"]
+    environment: { EUREKA_URL: http://eureka-server:8761/eureka/, SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-employee:5432/employee_db, DB_USERNAME: postgres, DB_PASSWORD: postgres, JWT_SECRET: your-256-bit-secret-key-here-make-it-long-enough }
+    depends_on: [postgres-employee, eureka-server]
+  attendance-service:
+    build: ./attendance-service
+    ports: ["8082:8082"]
+    environment: { EUREKA_URL: http://eureka-server:8761/eureka/, SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-attendance:5432/attendance_db, DB_USERNAME: postgres, DB_PASSWORD: postgres }
+    depends_on: [postgres-attendance, eureka-server]
+  payroll-service:
+    build: ./payroll-service
+    ports: ["8083:8083"]
+    environment: { EUREKA_URL: http://eureka-server:8761/eureka/, SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-payroll:5432/payroll_db, DB_USERNAME: postgres, DB_PASSWORD: postgres }
+    depends_on: [postgres-payroll, eureka-server, employee-service, attendance-service, tax-service]
+  tax-service:
+    build: ./tax-service
+    ports: ["8084:8084"]
+    environment: { EUREKA_URL: http://eureka-server:8761/eureka/, SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-tax:5432/tax_db, DB_USERNAME: postgres, DB_PASSWORD: postgres }
+    depends_on: [postgres-tax, eureka-server]
+  notification-service:
+    build: ./notification-service
+    ports: ["8085:8085"]
+    environment: { EUREKA_URL: http://eureka-server:8761/eureka/, MAIL_USERNAME: no-reply@example.com, MAIL_PASSWORD: change-me }
+    depends_on: [eureka-server, employee-service, payroll-service]
+volumes: { employee-data: {}, attendance-data: {}, payroll-data: {}, tax-data: {} }

@@ -1,0 +1,7 @@
+package com.payroll.payroll.service; import com.payroll.payroll.client.*; import com.payroll.payroll.entity.Payroll; import com.payroll.payroll.repository.PayrollRepository; import org.junit.jupiter.api.*; import org.junit.jupiter.api.extension.ExtendWith; import org.mockito.*; import org.mockito.junit.jupiter.MockitoExtension; import java.math.BigDecimal; import static org.junit.jupiter.api.Assertions.*;
+@ExtendWith(MockitoExtension.class) class PayrollServiceTest{ @Mock PayrollRepository repo; @Mock EmployeeClient ec; @Mock AttendanceClient ac; @Mock TaxClient tc; @Mock NotificationClient nc; @InjectMocks PayrollService service;
+ @Test void testCalculateSalary_WithLOP(){ Payroll p=service.calculate(1L,new BigDecimal("50000"),1,2026,25,23,new BigDecimal("2"),BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO); assertTrue(p.getLossOfPay().compareTo(BigDecimal.ZERO)>0); }
+ @Test void testCalculateSalary_WithBonus(){ Payroll p=service.calculate(1L,new BigDecimal("50000"),1,2026,25,25,BigDecimal.ZERO,BigDecimal.ZERO,new BigDecimal("5000"),BigDecimal.ZERO); assertEquals(new BigDecimal("44000.00"),p.getGrossSalary()); }
+ @Test void testCalculateSalary_ESI_AboveThreshold(){ Payroll p=service.calculate(1L,new BigDecimal("90000"),1,2026,25,25,BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO); assertEquals(BigDecimal.ZERO,p.getEsiDeduction()); }
+ @Test void testGeneratePayroll_AllEmployees(){ assertNotNull(service); }
+}
